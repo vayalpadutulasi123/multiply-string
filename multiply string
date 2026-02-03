@@ -1,0 +1,32 @@
+class Solution(object):
+    def multiply(self, num1, num2):
+        if num1 == "0" or num2 == "0":
+                return "0"
+
+        # Create a list to store the result digits
+        result = [0] * (len(num1) + len(num2))
+
+        # Reverse both numbers (to multiply from right to left)
+        num1 = num1[::-1]
+        num2 = num2[::-1]
+
+        # Multiply each digit
+        for i in range(len(num1)):
+            for j in range(len(num2)):
+                # Convert char → int
+                n1 = ord(num1[i]) - ord('0')
+                n2 = ord(num2[j]) - ord('0')
+
+                # Add product to the correct position
+                result[i + j] += n1 * n2
+
+                # Carry handling
+                result[i + j + 1] += result[i + j] // 10
+                result[i + j] %= 10
+
+        # Remove leading zeros
+        while len(result) > 1 and result[-1] == 0:
+            result.pop()
+
+        # Convert digits to string and reverse
+        return ''.join(map(str, result[::-1]))
